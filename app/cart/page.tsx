@@ -4,14 +4,14 @@ import { Minus, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/lib/cart-store";
 import { fmt } from "@/lib/data";
-import { useStoreProducts } from "@/lib/use-store-products";
+import { useCartLineProducts } from "@/lib/use-cart-line-products";
 import { ProductImage } from "@/components/product-image";
 
 export default function CartPage() {
   const { cart, incQty, decQty, removeItem } = useCart();
-  const products = useStoreProducts();
+  const findProduct = useCartLineProducts();
   const items = cart
-    .map((l) => ({ ...l, product: products.find((p) => String(p.id) === String(l.productId)) }))
+    .map((l) => ({ ...l, product: findProduct(l.productId) }))
     .filter((l): l is typeof l & { product: NonNullable<typeof l.product> } => Boolean(l.product));
   const subtotal = items.reduce((sum, l) => sum + l.product.price * l.qty, 0);
 

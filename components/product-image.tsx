@@ -6,14 +6,16 @@ export function ProductImage({
   alt,
   className,
   iconClassName,
+  fit = "cover",
 }: {
   src?: string;
   alt: string;
   className?: string;
   iconClassName?: string;
+  fit?: "cover" | "contain";
 }) {
   if (src) {
-    return <img src={src} alt={alt} className={cn("object-cover", className)} />;
+    return <img src={src} alt={alt} className={cn(fit === "contain" ? "object-contain" : "object-cover", className)} />;
   }
   return (
     <div className={cn("flex items-center justify-center bg-muted text-muted-foreground", className)}>

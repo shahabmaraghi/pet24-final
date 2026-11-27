@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Truck, ShieldCheck, BadgeCheck, Calendar, User as UserIcon, ChevronLeft, Stethoscope } from "lucide-react";
+import { Truck, ShieldCheck, BadgeCheck, Calendar, User as UserIcon, ChevronLeft, Stethoscope, Gift } from "lucide-react";
 import { HeroSlider } from "@/components/hero-slider";
 import { FeaturedProductsCarousel } from "@/components/featured-products-carousel";
 import { HomeBrandsCarousel } from "@/components/home-brands-carousel";
@@ -55,6 +55,15 @@ export default async function HomePage() {
               <div className="text-sm font-bold">{cat.name}</div>
             </Link>
           ))}
+          <Link
+            href="/gifts"
+            className="rounded-[18px] border bg-card px-3 py-6 text-center transition-transform hover:-translate-y-1 hover:shadow-lg"
+          >
+            <div className="mx-auto mb-3 flex h-[52px] w-[52px] items-center justify-center rounded-2xl bg-accent text-primary">
+              <Gift size={24} strokeWidth={1.7} />
+            </div>
+            <div className="text-sm font-bold">کادوی سه‌بعدی</div>
+          </Link>
         </div>
       </section>
 

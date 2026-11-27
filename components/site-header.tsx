@@ -3,7 +3,7 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSession } from "next-auth/react";
-import { Menu, Search, User, ShoppingCart, Tag, PawPrint, HeartHandshake, Stethoscope } from "lucide-react";
+import { Menu, Search, User, ShoppingCart, Tag, PawPrint, HeartHandshake, Stethoscope, Gift } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PawLogo } from "@/components/paw-logo";
 import { CategoryIcon } from "@/components/category-icon";
@@ -72,6 +72,12 @@ export function SiteHeader() {
                   <HeartHandshake className="h-[18px] w-[18px] text-[#8a4b12]" strokeWidth={1.6} />
                 </div>
                 واگذاری
+              </Link>
+              <Link href="/gifts" onClick={() => setOpen(false)} className="flex min-h-11 items-center gap-3 rounded-xl px-2.5 py-3.5 text-[15px] font-semibold">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-accent">
+                  <Gift className="h-[18px] w-[18px] text-primary" strokeWidth={1.6} />
+                </div>
+                کادوی سه‌بعدی
               </Link>
               <Link href="/discounts" onClick={() => setOpen(false)} className="flex min-h-11 items-center gap-3 rounded-xl px-2.5 py-3.5 text-[15px] font-semibold">
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[color-mix(in_oklab,var(--sale)_18%,transparent)]">
@@ -170,6 +176,19 @@ export function SiteHeader() {
                 </Link>
               );
             })}
+            <Link
+              href="/gifts"
+              className={`inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-[13px] font-semibold transition-colors ${
+                pathname === "/gifts" || pathname.startsWith("/gifts/")
+                  ? "bg-primary text-primary-foreground"
+                  : "bg-[var(--search-surface)] text-foreground hover:bg-accent"
+              }`}
+            >
+              <span className={`flex h-6 w-6 items-center justify-center rounded-lg ${pathname === "/gifts" || pathname.startsWith("/gifts/") ? "bg-white/15" : "bg-accent"}`}>
+                <Gift className="h-3.5 w-3.5" strokeWidth={1.7} />
+              </span>
+              کادوی سه‌بعدی
+            </Link>
           </nav>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t pt-2.5">
             <Link href="/pets" className={`inline-flex items-center gap-1.5 text-[13px] font-semibold ${pathname === "/pets" || pathname.startsWith("/pets/") ? "text-primary" : "text-muted-foreground hover:text-primary"}`}>

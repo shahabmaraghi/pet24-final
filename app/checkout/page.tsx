@@ -11,7 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/lib/cart-store";
 import { fmt, SHIPPING } from "@/lib/data";
-import { useStoreProducts } from "@/lib/use-store-products";
+import { useCartLineProducts } from "@/lib/use-cart-line-products";
 
 const checkoutSchema = z.object({
   name: z.string().min(3, "نام و نام خانوادگی را کامل وارد کنید"),
@@ -32,9 +32,9 @@ export default function CheckoutPage() {
     defaultValues: { name: "", phone: "", city: "", postal: "", address: "" },
   });
 
-  const catalog = useStoreProducts();
+  const findProduct = useCartLineProducts();
   const items = cart
-    .map((l) => ({ ...l, product: catalog.find((p) => String(p.id) === String(l.productId)) }))
+    .map((l) => ({ ...l, product: findProduct(l.productId) }))
     .filter((l): l is typeof l & { product: NonNullable<typeof l.product> } => Boolean(l.product));
   const subtotal = items.reduce((sum, l) => sum + l.product.price * l.qty, 0);
   const shipping = SHIPPING.find((s) => s.id === shippingMethod)!;

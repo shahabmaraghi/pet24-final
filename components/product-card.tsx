@@ -20,7 +20,7 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <Link
       href={`/product/${product.id}`}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border bg-card transition-transform hover:-translate-y-1 hover:shadow-lg"
+      className="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-2xl border bg-card transition-transform hover:-translate-y-1 hover:shadow-lg"
     >
       <div className="relative">
         <ProductImage src={image} alt={product.name} className="h-44 w-full" iconClassName="h-8 w-8" />
@@ -29,7 +29,7 @@ export function ProductCard({ product }: { product: Product }) {
         ) : null}
       </div>
       <div className="flex flex-1 flex-col gap-3 p-3.5">
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex h-[52px] items-center justify-between gap-2 overflow-hidden">
           <div className="min-w-0 text-xs font-bold text-primary">{cat?.name ?? ""}</div>
           {product.brand ? (
             <span
@@ -52,12 +52,12 @@ export function ProductCard({ product }: { product: Product }) {
             </span>
           ) : null}
         </div>
-        <div className="flex-1 text-sm font-bold leading-relaxed">{product.name}</div>
+        <div className="line-clamp-2 h-12 text-sm font-bold leading-6">{product.name}</div>
         <div className="flex items-center gap-1.5">
           <StarRating rating={baseRating(product.id)} size={13} />
           <span className="text-[11px] text-muted-foreground">({baseCount(product.id)})</span>
         </div>
-        <div className="flex items-center justify-between gap-2">
+        <div className="mt-auto flex h-12 items-end justify-between gap-2">
           {available ? (
             <>
               <div>

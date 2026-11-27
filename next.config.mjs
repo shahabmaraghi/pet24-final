@@ -1,5 +1,11 @@
+import path from "path";
+import { fileURLToPath } from "url";
+
+const projectRoot = path.dirname(fileURLToPath(import.meta.url));
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  turbopack: { root: projectRoot },
   transpilePackages: ["ckeditor5", "@ckeditor/ckeditor5-react"],
   images: {
     remotePatterns: [

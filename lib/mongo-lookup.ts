@@ -1,7 +1,13 @@
 import dns from "dns";
 
+const PUBLIC_DNS = ["1.1.1.1", "8.8.8.8"];
+
+// mongodb+srv looks up TXT/SRV records through Node's default resolver, which ignores
+// the custom lookup below. The local resolver is timing out those queries.
+dns.setServers(PUBLIC_DNS);
+
 const resolver = new dns.Resolver();
-resolver.setServers(["1.1.1.1", "8.8.8.8"]);
+resolver.setServers(PUBLIC_DNS);
 
 type LookupCallback = (err: NodeJS.ErrnoException | null, address: string, family: number) => void;
 

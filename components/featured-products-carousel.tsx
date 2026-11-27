@@ -75,7 +75,7 @@ export function FeaturedProductsCarousel({
     <div className="featured-products-owl">
       <div ref={rootRef} className="owl-carousel owl-theme">
         {products.map((product) => (
-          <div key={String(product.id)} className="h-full">
+          <div key={String(product.id)} className="h-full w-full min-w-0">
             <ProductCard product={product} />
           </div>
         ))}

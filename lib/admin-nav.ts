@@ -11,6 +11,7 @@ import {
   Award,
   HeartHandshake,
   Stethoscope,
+  Gift,
   type LucideIcon,
 } from "lucide-react";
 
@@ -28,7 +29,8 @@ export type AdminSectionId =
   | "comments"
   | "users"
   | "rehoming"
-  | "vets";
+  | "vets"
+  | "gifts";
 
 export type AdminNavItem = {
   id: AdminSectionId;
@@ -40,6 +42,7 @@ export type AdminNavItem = {
 export const ADMIN_NAV: AdminNavItem[] = [
   { id: "dashboard", label: "داشبورد", href: "/admin", Icon: LayoutGrid },
   { id: "products", label: "محصولات", href: "/admin/products", Icon: Package },
+  { id: "gifts", label: "کادوی سه‌بعدی", href: "/admin/gifts", Icon: Gift },
   { id: "categories", label: "دسته‌بندی‌ها", href: "/admin/categories", Icon: Tag },
   { id: "brands", label: "برندها", href: "/admin/brands", Icon: Award },
   { id: "breeds", label: "نژادها", href: "/admin/breeds", Icon: PawPrint },

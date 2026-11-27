@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "owl.carousel/dist/assets/owl.carousel.css";
-@import "owl.carousel/dist/assets/owl.theme.default.css";
+@import "./owl-theme.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -86,7 +86,7 @@
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);
-  --font-sans: var(--font-vazirmatn), sans-serif;
+  --font-sans: var(--font-iranian-sans), sans-serif;
 }
 
 @layer base {
@@ -133,6 +133,26 @@
 }
 .featured-products-owl .owl-carousel {
   display: block;
+}
+.featured-products-owl .owl-stage {
+  display: flex;
+  align-items: stretch;
+}
+.featured-products-owl .owl-stage::after {
+  display: none;
+}
+.featured-products-owl .owl-item {
+  display: flex;
+  float: none;
+  flex: 0 0 auto;
+  min-width: 0 !important;
+  height: auto !important;
+  box-sizing: border-box;
+}
+.featured-products-owl .owl-item > div {
+  display: flex;
+  width: 100%;
+  min-width: 0;
 }
 .featured-products-owl .owl-carousel:not(.owl-loaded) {
   display: grid;
