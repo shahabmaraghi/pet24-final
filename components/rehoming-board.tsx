@@ -18,6 +18,7 @@ import {
   type PublicRehoming,
   type RehomingStatus,
 } from "@/lib/store-rehoming";
+import { PageHeroDecor } from "@/components/page-hero-decor";
 
 const selectClass =
   "flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
@@ -54,12 +55,11 @@ export function RehomingBoard({ listings }: { listings: PublicRehoming[] }) {
   return (
     <div>
       <section className="relative overflow-hidden bg-[#3b2418] text-[#fff6ee]">
-        <div className="pointer-events-none absolute -left-10 top-0 h-48 w-48 rounded-full bg-[#e7a15a]/30 blur-3xl" />
-        <div className="pointer-events-none absolute bottom-0 right-0 h-56 w-56 rounded-full bg-[#f3d2b3]/10 blur-3xl" />
-        <div className="relative mx-auto flex max-w-[1100px] flex-col gap-6 px-6 py-12 md:flex-row md:items-end md:justify-between">
+        <PageHeroDecor tone="rehoming" />
+        <div className="relative z-10 mx-auto flex max-w-[1100px] flex-col gap-6 px-6 py-12 md:flex-row md:items-end md:justify-between">
           <div className="max-w-xl">
             <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[12px] font-semibold text-[#f6d7b8]">
-              <HeartHandshake className="h-3.5 w-3.5" />
+              <HeartHandshake className="h-3.5 w-3.5" aria-hidden="true" />
               خانه تازه برای یک دوست
             </div>
             <h1 className="text-3xl font-extrabold sm:text-4xl">واگذاری</h1>

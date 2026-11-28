@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { CartProvider } from "@/lib/cart-store";
+import { AppProviders } from "@/components/app-providers";
 import { SiteChrome } from "@/components/site-chrome";
-import { AuthProvider } from "@/components/auth-provider";
-import { ThemeProvider } from "@/components/theme-provider";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -50,13 +48,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="fa" dir="rtl" className={iranianSans.variable} suppressHydrationWarning>
       <body className={`${iranianSans.className} font-sans antialiased`}>
-        <ThemeProvider>
-          <CartProvider>
-            <AuthProvider>
-              <SiteChrome>{children}</SiteChrome>
-            </AuthProvider>
-          </CartProvider>
-        </ThemeProvider>
+        <AppProviders>
+          <SiteChrome>{children}</SiteChrome>
+        </AppProviders>
       </body>
     </html>
   );

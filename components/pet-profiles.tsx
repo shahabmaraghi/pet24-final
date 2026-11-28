@@ -6,6 +6,7 @@ import { Cake, MapPin, PawPrint, Search, Weight } from "lucide-react";
 import { locationLabel } from "@/lib/iran-locations";
 import { petAgeLabel } from "@/lib/pet-care";
 import { genderLabel, PET_SPECIES, speciesLabel, type PetSpecies, type PublicPet } from "@/lib/store-pet";
+import { PageHeroDecor } from "@/components/page-hero-decor";
 
 const SPECIES_THEME: Record<PetSpecies, { wash: string; ink: string; stamp: string }> = {
   dog: { wash: "#f6e7d4", ink: "#8a4b12", stamp: "#c17d2f" },
@@ -74,13 +75,11 @@ export function PetGallery({ pets, loadError }: { pets: PublicPet[]; loadError?:
   return (
     <div className="pb-4">
       <section className="relative overflow-hidden bg-[#1f1c17] text-[#f6f1e6]">
-        <div className="pointer-events-none absolute -left-16 top-8 h-56 w-56 rounded-full bg-[#c17d2f]/25 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-20 right-10 h-64 w-64 rounded-full bg-[#2f7d4f]/30 blur-3xl" />
-        <div className="pointer-events-none absolute inset-0 opacity-[0.08] [background-image:radial-gradient(circle_at_center,#fff_1.2px,transparent_1.3px)] [background-size:22px_22px]" />
-        <div className="relative mx-auto flex max-w-[1180px] flex-col gap-8 px-6 py-12 md:flex-row md:items-end md:justify-between md:py-16">
+        <PageHeroDecor tone="pets" />
+        <div className="relative z-10 mx-auto flex max-w-[1180px] flex-col gap-8 px-6 py-12 md:flex-row md:items-end md:justify-between md:py-16">
           <div className="max-w-xl">
             <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[12px] font-semibold text-[#f0d7b4]">
-              <PawPrint className="h-3.5 w-3.5" />
+              <PawPrint className="h-3.5 w-3.5" aria-hidden="true" />
               دفترچه دوستان Pet24
             </div>
             <h1 className="text-3xl font-extrabold leading-tight sm:text-4xl">شناسنامه حیوانات</h1>

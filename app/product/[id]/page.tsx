@@ -12,7 +12,8 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { StarRating } from "@/components/star-rating";
 import { ProductDetailSkeleton } from "@/components/product-detail-skeleton";
-import { ProductInfiniteGrid } from "@/components/product-infinite-grid";
+import { FeaturedProductsCarousel } from "@/components/featured-products-carousel";
+import { ProductGridSkeleton } from "@/components/product-card-skeleton";
 import { getCategory, fmt, isProductAvailable, type Product } from "@/lib/data";
 import { useCart } from "@/lib/cart-store";
 import { serializeProduct } from "@/lib/store-product";
@@ -72,7 +73,7 @@ export default function ProductPage({ params }: { params: Promise<{ id: string }
   const related = useInfiniteProducts({
     categoryId: product && product !== "loading" ? product.categoryId : undefined,
     excludeId: product && product !== "loading" ? String(product.id) : undefined,
-    limit: 8,
+    limit: 12,
     enabled: Boolean(product && product !== "loading"),
   });
 
@@ -261,15 +262,11 @@ export default function ProductPage({ params }: { params: Promise<{ id: string }
         )}
       </div>
       <h2 className="mb-5 text-xl font-extrabold text-primary">محصولات مرتبط</h2>
-      <ProductInfiniteGrid
-        products={related.products}
-        loading={related.loading}
-        loadingMore={related.loadingMore}
-        hasMore={related.hasMore}
-        loadMore={related.loadMore}
-        emptyMessage="محصول مرتبطی یافت نشد."
-        showEndMessage={false}
-      />
+      {related.loading ? (
+        <ProductGridSkeleton count={4} />
+      ) : (
+        <FeaturedProductsCarousel products={related.products} emptyMessage="محصول مرتبطی یافت نشد." />
+      )}
     </>
   );
 }

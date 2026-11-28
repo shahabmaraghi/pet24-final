@@ -27,15 +27,15 @@ export function SiteHeader() {
 
   return (
     <>
-      <div className="bg-primary py-2 text-center text-[13px] tracking-wide text-primary-foreground/90">
+      <div className="bg-primary py-2 text-center text-[12px] font-medium tracking-wide text-primary-foreground/95 sm:text-[13px]">
         ارسال رایگان برای خریدهای بالای ۵٬۰۰۰٬۰۰۰ تومان در سراسر ایران
       </div>
-      <header className="sticky top-0 z-20 border-b bg-background/90 backdrop-blur">
-        <div className="mx-auto flex max-w-[1280px] flex-wrap items-center gap-6 px-6 py-4">
+      <header className="sticky top-0 z-20 border-b bg-background/92 shadow-[0_1px_0_rgba(31,41,36,0.04)] backdrop-blur-md">
+        <div className="mx-auto flex max-w-[1280px] flex-wrap items-center gap-4 px-4 py-3 sm:gap-6 sm:px-6 sm:py-4">
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
-              <button className="flex h-10 w-10 items-center justify-center rounded-[10px] border md:hidden" aria-label="منو">
-                <Menu className="h-5 w-5 text-primary" />
+              <button className="flex h-11 w-11 items-center justify-center rounded-xl border md:hidden" aria-label="باز کردن منو">
+                <Menu className="h-5 w-5 text-primary" aria-hidden="true" />
               </button>
             </SheetTrigger>
             <SheetContent side="right" className="flex flex-col gap-1 overflow-y-auto p-5">
@@ -101,10 +101,12 @@ export function SiteHeader() {
 
           <div className="order-3 flex min-w-[160px] flex-[0_1_260px] basis-full gap-2 sm:order-2 sm:basis-auto">
             <div className="relative w-full">
-              <div className="flex w-full items-center gap-2 rounded-full bg-[var(--search-surface)] px-3.5 py-2.5 ring-1 ring-border/60">
-                <Search className="h-4 w-4 shrink-0 text-[var(--search-placeholder)]" strokeWidth={1.8} />
+              <div className="flex min-h-11 w-full items-center gap-2 rounded-full bg-[var(--search-surface)] px-3.5 py-2.5 ring-1 ring-border/60 transition-shadow focus-within:ring-2 focus-within:ring-[var(--ring)]">
+                <Search className="h-4 w-4 shrink-0 text-[var(--search-placeholder)]" strokeWidth={1.8} aria-hidden="true" />
                 <input
-                  placeholder="جستجو"
+                  type="search"
+                  placeholder="جستجو در محصولات…"
+                  aria-label="جستجو در محصولات"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   onFocus={() => setSearchFocused(true)}
@@ -133,42 +135,44 @@ export function SiteHeader() {
             </div>
           </div>
 
-          <div className="order-2 ms-auto flex items-center gap-2.5 sm:order-3 sm:gap-3">
+          <div className="order-2 ms-auto flex items-center gap-2 sm:order-3 sm:gap-3">
             <ThemeToggle />
-            <Link href={session?.user ? "/account" : "/login"} className="flex h-10 w-10 items-center justify-center rounded-xl border-[1.5px] border-border hover:bg-accent" aria-label="حساب کاربری">
-              <User className="h-[19px] w-[19px] text-primary" strokeWidth={1.7} />
+            <Link href={session?.user ? "/account" : "/login"} className="flex h-11 w-11 items-center justify-center rounded-xl border-[1.5px] border-border transition-colors hover:bg-accent" aria-label="حساب کاربری">
+              <User className="h-[19px] w-[19px] text-primary" strokeWidth={1.7} aria-hidden="true" />
             </Link>
 
-            <Button asChild variant="outline" className="relative gap-2 rounded-xl border-[1.5px] border-primary font-bold text-primary hover:bg-accent">
-              <Link href="/cart">
-                <ShoppingCart className="h-[17px] w-[17px]" strokeWidth={1.8} />
+            <Button asChild variant="outline" className="relative h-11 gap-2 rounded-xl border-[1.5px] border-primary font-bold text-primary hover:bg-accent">
+              <Link href="/cart" aria-label={count > 0 ? `سبد خرید، ${count} کالا` : "سبد خرید"}>
+                <ShoppingCart className="h-[17px] w-[17px]" strokeWidth={1.8} aria-hidden="true" />
                 <span className="hidden sm:inline">سبد خرید</span>
                 {count > 0 && (
-                  <span className="absolute -left-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#c17d2f] px-1 text-[11px] font-bold text-white">
-                    {count}
+                  <span className="absolute -left-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#c17d2f] px-1 text-[11px] font-bold text-white" aria-hidden="true">
+                    {count.toLocaleString("fa-IR")}
                   </span>
                 )}
               </Link>
             </Button>
           </div>
         </div>
-        <div className="mx-auto hidden max-w-[1280px] flex-col gap-2.5 px-6 pb-3.5 md:flex">
-          <nav className="flex flex-wrap items-center gap-1.5">
+        <div className="mx-auto hidden max-w-[1280px] flex-col gap-3 px-6 pb-3.5 md:flex">
+          <nav aria-label="دسته‌بندی محصولات" className="flex flex-wrap items-center gap-2">
             {categories.map((cat) => {
               const active = pathname === `/category/${cat.id}`;
               return (
                 <Link
                   key={cat.id}
                   href={`/category/${cat.id}`}
-                  className={`inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-[13px] font-semibold transition-colors ${
+                  aria-current={active ? "page" : undefined}
+                  className={`inline-flex min-h-10 items-center gap-1.5 rounded-xl px-3 py-2 text-[13px] font-semibold transition-colors ${
                     active
-                      ? "bg-primary text-primary-foreground"
+                      ? "bg-primary text-primary-foreground shadow-sm"
                       : "bg-[var(--search-surface)] text-foreground hover:bg-accent"
                   }`}
                 >
                   <span
                     className={`flex h-6 w-6 items-center justify-center rounded-lg ${active ? "bg-white/15" : ""}`}
                     style={active ? undefined : { background: cat.tint }}
+                    aria-hidden="true"
                   >
                     <CategoryIcon id={cat.id} size={14} />
                   </span>
@@ -178,38 +182,45 @@ export function SiteHeader() {
             })}
             <Link
               href="/gifts"
-              className={`inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-[13px] font-semibold transition-colors ${
+              aria-current={pathname === "/gifts" || pathname.startsWith("/gifts/") ? "page" : undefined}
+              className={`inline-flex min-h-10 items-center gap-1.5 rounded-xl px-3 py-2 text-[13px] font-semibold transition-colors ${
                 pathname === "/gifts" || pathname.startsWith("/gifts/")
-                  ? "bg-primary text-primary-foreground"
+                  ? "bg-primary text-primary-foreground shadow-sm"
                   : "bg-[var(--search-surface)] text-foreground hover:bg-accent"
               }`}
             >
-              <span className={`flex h-6 w-6 items-center justify-center rounded-lg ${pathname === "/gifts" || pathname.startsWith("/gifts/") ? "bg-white/15" : "bg-accent"}`}>
+              <span className={`flex h-6 w-6 items-center justify-center rounded-lg ${pathname === "/gifts" || pathname.startsWith("/gifts/") ? "bg-white/15" : "bg-accent"}`} aria-hidden="true">
                 <Gift className="h-3.5 w-3.5" strokeWidth={1.7} />
               </span>
               کادوی سه‌بعدی
             </Link>
           </nav>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t pt-2.5">
-            <Link href="/pets" className={`inline-flex items-center gap-1.5 text-[13px] font-semibold ${pathname === "/pets" || pathname.startsWith("/pets/") ? "text-primary" : "text-muted-foreground hover:text-primary"}`}>
-              <PawPrint className="h-3.5 w-3.5" strokeWidth={1.7} />
-              پروفایل‌ها
-            </Link>
-            <Link href="/vets" className={`inline-flex items-center gap-1.5 text-[13px] font-semibold ${pathname === "/vets" || pathname.startsWith("/vets/") ? "text-primary" : "text-muted-foreground hover:text-primary"}`}>
-              <Stethoscope className="h-3.5 w-3.5" strokeWidth={1.7} />
-              دامپزشکان
-            </Link>
-            <Link href="/rehoming" className={`inline-flex items-center gap-1.5 text-[13px] font-semibold ${pathname === "/rehoming" || pathname.startsWith("/rehoming/") ? "text-primary" : "text-muted-foreground hover:text-primary"}`}>
-              <HeartHandshake className="h-3.5 w-3.5" strokeWidth={1.7} />
-              واگذاری
-            </Link>
-            <Link href="/discounts" className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[var(--sale)]">
-              <Tag className="h-3.5 w-3.5" strokeWidth={1.6} />
-              تخفیف‌ها
-            </Link>
-            <Link href="/blog" className="text-[13px] font-semibold text-muted-foreground hover:text-primary">بلاگ</Link>
-            <Link href="/about" className="text-[13px] font-semibold text-muted-foreground hover:text-primary">درباره ما</Link>
-          </div>
+          <nav aria-label="دسترسی سریع" className="flex flex-wrap items-center gap-x-1 gap-y-1 border-t border-border/70 pt-2.5">
+            {[
+              { href: "/pets", label: "پروفایل‌ها", Icon: PawPrint, match: pathname === "/pets" || pathname.startsWith("/pets/") },
+              { href: "/vets", label: "دامپزشکان", Icon: Stethoscope, match: pathname === "/vets" || pathname.startsWith("/vets/") },
+              { href: "/rehoming", label: "واگذاری", Icon: HeartHandshake, match: pathname === "/rehoming" || pathname.startsWith("/rehoming/") },
+              { href: "/discounts", label: "تخفیف‌ها", Icon: Tag, match: pathname === "/discounts", sale: true },
+              { href: "/blog", label: "بلاگ", Icon: null, match: pathname === "/blog" || pathname.startsWith("/blog/") },
+              { href: "/about", label: "درباره ما", Icon: null, match: pathname === "/about" },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={item.match ? "page" : undefined}
+                className={`inline-flex min-h-9 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[13px] font-semibold transition-colors ${
+                  item.sale
+                    ? "text-[var(--sale)] hover:bg-[color-mix(in_oklab,var(--sale)_10%,transparent)]"
+                    : item.match
+                      ? "bg-accent text-primary"
+                      : "text-muted-foreground hover:bg-accent hover:text-primary"
+                }`}
+              >
+                {item.Icon ? <item.Icon className="h-3.5 w-3.5" strokeWidth={1.7} aria-hidden="true" /> : null}
+                {item.label}
+              </Link>
+            ))}
+          </nav>
         </div>
       </header>
       {searchFocused && (

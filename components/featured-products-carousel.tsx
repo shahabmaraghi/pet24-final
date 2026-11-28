@@ -32,16 +32,20 @@ export function FeaturedProductsCarousel({
       if ($carousel.hasClass("owl-loaded")) {
         $carousel.trigger("destroy.owl.carousel");
       }
+      // Keep loop off so Owl does not clone React-managed ProductCard DOM nodes
+      // (cloned slides break React context and throw "useCart must be used within CartProvider").
       $carousel.owlCarousel({
         rtl: true,
-        loop: products.length > 4,
+        loop: false,
+        rewind: products.length > 4,
         margin: 16,
         nav: true,
         dots: true,
         autoplay: products.length > 4,
-        autoplayTimeout: 4500,
+        autoplayTimeout: 4000,
         autoplayHoverPause: true,
-        smartSpeed: 450,
+        smartSpeed: 700,
+        slideTransition: "ease",
         navText: ["‹", "›"],
         responsive: {
           0: { items: 2 },

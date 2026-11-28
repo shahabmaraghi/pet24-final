@@ -79,14 +79,22 @@ export default function CategoryPage({ params }: { params: Promise<{ id: string 
 
   return (
     <>
-      <div className="mb-4 text-[13px] text-muted-foreground">
-        <Link href="/" className="hover:text-primary">خانه</Link> / {category.name}
-      </div>
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+      <nav aria-label="مسیر صفحه" className="mb-3 text-[13px] text-muted-foreground">
+        <ol className="flex flex-wrap items-center gap-1.5">
+          <li>
+            <Link href="/" className="rounded-md hover:text-primary">خانه</Link>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li className="font-semibold text-foreground" aria-current="page">{category.name}</li>
+        </ol>
+      </nav>
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-3 border-b border-border/70 pb-4">
         <div className="flex flex-wrap items-baseline gap-3">
-          <h1 className="text-[26px] font-extrabold text-primary">{category.name}</h1>
+          <h1 className="text-2xl font-extrabold tracking-tight text-primary sm:text-[28px]">{category.name}</h1>
           {!loading && total > 0 ? (
-            <span className="text-[13px] text-muted-foreground">{total.toLocaleString("fa-IR")} محصول</span>
+            <span className="rounded-full bg-accent px-2.5 py-1 text-[12px] font-bold text-primary">
+              {total.toLocaleString("fa-IR")} محصول
+            </span>
           ) : null}
         </div>
         <CategorySortSelect value={sort} onChange={setSort} />

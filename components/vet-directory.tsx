@@ -5,6 +5,7 @@ import Link from "next/link";
 import { MapPin, Phone, Stethoscope } from "lucide-react";
 import { IRAN_PROVINCES, citiesForProvince, locationLabel } from "@/lib/iran-locations";
 import type { PublicVet } from "@/lib/store-vet";
+import { PageHeroDecor } from "@/components/page-hero-decor";
 
 const selectClass =
   "h-10 rounded-full border bg-card px-3 text-sm font-semibold text-foreground outline-none";
@@ -25,10 +26,10 @@ export function VetDirectory({ vets }: { vets: PublicVet[] }) {
   return (
     <div>
       <section className="relative overflow-hidden bg-[#16342c] text-[#f3faf6]">
-        <div className="pointer-events-none absolute -left-10 top-0 h-48 w-48 rounded-full bg-[#7dcea0]/20 blur-3xl" />
-        <div className="relative mx-auto max-w-[1100px] px-6 py-12">
+        <PageHeroDecor tone="vets" />
+        <div className="relative z-10 mx-auto max-w-[1100px] px-6 py-12">
           <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[12px] font-semibold">
-            <Stethoscope className="h-3.5 w-3.5" />
+            <Stethoscope className="h-3.5 w-3.5" aria-hidden="true" />
             نوبت دامپزشکی
           </div>
           <h1 className="text-3xl font-extrabold sm:text-4xl">دامپزشکان</h1>

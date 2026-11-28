@@ -23,8 +23,15 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-screen flex-col">
+      <a href="#main-content" className="skip-link">
+        پرش به محتوای اصلی
+      </a>
       <SiteHeader />
-      <main className={fullBleed ? "w-full grow pb-16" : "mx-auto w-full max-w-[1280px] grow px-6 py-8 pb-16"}>
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className={fullBleed ? "w-full grow pb-16 outline-none" : "mx-auto w-full max-w-[1280px] grow px-4 py-6 pb-16 outline-none sm:px-6 sm:py-8"}
+      >
         {children}
       </main>
       <SiteFooter />

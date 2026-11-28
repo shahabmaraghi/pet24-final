@@ -37,7 +37,8 @@ export function CategorySortSelect({
       <select
         value={value}
         onChange={(event) => onChange(event.target.value as ProductSort)}
-        className="h-10 rounded-xl border bg-card px-3 text-[13px] font-semibold text-foreground outline-none"
+        aria-label="مرتب‌سازی محصولات"
+        className="h-11 min-w-[9.5rem] rounded-xl border bg-card px-3 text-[13px] font-semibold text-foreground shadow-sm"
       >
         {SORT_OPTIONS.map((option) => (
           <option key={option.id} value={option.id}>
@@ -100,10 +101,13 @@ export function CategoryFilterPanel({
   };
 
   return (
-    <aside className="flex h-full min-h-0 flex-col overflow-hidden rounded-[22px] border border-[#d7e4dc] bg-[linear-gradient(180deg,#f3faf6_0%,#eef6f1_48%,#e8f2ec_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.7)]">
-      <div className="flex items-center justify-between gap-2 border-b border-[#d0dfd6] bg-[#16342c] px-3.5 py-3 text-[#f3faf6]">
+    <aside
+      aria-label="فیلتر محصولات"
+      className="flex h-full min-h-0 flex-col overflow-hidden rounded-[22px] border border-primary/20 bg-gradient-to-b from-accent/80 via-card to-muted/60 shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] dark:from-accent/40 dark:via-card dark:to-muted/40"
+    >
+      <div className="flex items-center justify-between gap-2 border-b border-primary/20 bg-primary px-3.5 py-3 text-primary-foreground">
         <div className="flex items-center gap-2 text-[13px] font-extrabold">
-          <SlidersHorizontal className="h-4 w-4" strokeWidth={1.8} />
+          <SlidersHorizontal className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
           فیلترها
         </div>
         {active ? (
@@ -114,9 +118,9 @@ export function CategoryFilterPanel({
               setDraftMax(boundMax);
               onClear();
             }}
-            className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-semibold hover:bg-white/15"
+            className="inline-flex min-h-8 items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-semibold transition-colors hover:bg-white/15"
           >
-            <X className="h-3 w-3" />
+            <X className="h-3 w-3" aria-hidden="true" />
             پاک کردن
           </button>
         ) : null}
@@ -125,18 +129,19 @@ export function CategoryFilterPanel({
       <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-3">
         {types.length > 0 ? (
           <div>
-            <div className="mb-1.5 flex items-center gap-1.5 text-[12px] font-bold text-[#2f5a49]">
-              <LayoutGrid className="h-3.5 w-3.5" strokeWidth={1.8} />
+            <div className="mb-1.5 flex items-center gap-1.5 text-[12px] font-bold text-primary">
+              <LayoutGrid className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
               نوع محصول
             </div>
-            <div className="flex flex-col gap-1">
+            <div className="flex flex-wrap gap-1.5" role="group" aria-label="نوع محصول">
               <button
                 type="button"
+                aria-pressed={!typeFilter}
                 onClick={() => onTypeChange(null)}
-                className={`rounded-xl px-3 py-2 text-start text-[12.5px] font-semibold transition-colors ${
+                className={`min-h-10 rounded-xl px-3 py-2 text-start text-[12.5px] font-semibold transition-colors duration-200 ${
                   !typeFilter
-                    ? "bg-[#16342c] text-white"
-                    : "bg-white/70 text-[#3d5f51] ring-1 ring-[#c9dbd1] hover:bg-white"
+                    ? "bg-primary text-primary-foreground"
+                    : "bg-card text-foreground ring-1 ring-border hover:bg-accent"
                 }`}
               >
                 همه انواع
@@ -145,11 +150,12 @@ export function CategoryFilterPanel({
                 <button
                   key={type}
                   type="button"
+                  aria-pressed={typeFilter === type}
                   onClick={() => onTypeChange(typeFilter === type ? null : type)}
-                  className={`rounded-xl px-3 py-2 text-start text-[12.5px] font-semibold transition-colors ${
+                  className={`min-h-10 rounded-xl px-3 py-2 text-start text-[12.5px] font-semibold transition-colors duration-200 ${
                     typeFilter === type
-                      ? "bg-[#16342c] text-white"
-                      : "bg-white/70 text-[#3d5f51] ring-1 ring-[#c9dbd1] hover:bg-white"
+                      ? "bg-primary text-primary-foreground"
+                      : "bg-card text-foreground ring-1 ring-border hover:bg-accent"
                   }`}
                 >
                   {type}
@@ -159,9 +165,9 @@ export function CategoryFilterPanel({
           </div>
         ) : null}
 
-        <div className="rounded-2xl bg-white/65 p-3 ring-1 ring-[#c9dbd1]">
-          <div className="mb-1 text-[12px] font-bold text-[#2f5a49]">بازه قیمت (تومان)</div>
-          <p className="mb-2 text-[11px] text-[#6f8a7d]">
+        <div className="rounded-2xl bg-card/80 p-3 ring-1 ring-border">
+          <div className="mb-1 text-[12px] font-bold text-primary">بازه قیمت (تومان)</div>
+          <p className="mb-2 text-[11px] text-muted-foreground">
             از {formatFa(boundMin) || "۰"} تا {formatFa(boundMax) || "—"}
           </p>
           <PriceRangeSlider
@@ -179,20 +185,21 @@ export function CategoryFilterPanel({
         </div>
 
         <div className="mt-auto">
-          <div className="mb-1.5 flex items-center gap-1.5 text-[12px] font-bold text-[#2f5a49]">
-            <ImageIcon className="h-3.5 w-3.5" strokeWidth={1.8} />
+          <div className="mb-1.5 flex items-center gap-1.5 text-[12px] font-bold text-primary">
+            <ImageIcon className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden="true" />
             تصویر محصول
           </div>
-          <div className="flex flex-col gap-1">
+          <div className="flex flex-col gap-1.5" role="group" aria-label="فیلتر تصویر">
             {IMAGE_OPTIONS.map((option) => (
               <button
                 key={option.id}
                 type="button"
+                aria-pressed={hasImage === option.id}
                 onClick={() => onHasImageChange(option.id)}
-                className={`rounded-xl px-3 py-2 text-start text-[12.5px] font-semibold transition-colors ${
+                className={`min-h-10 rounded-xl px-3 py-2 text-start text-[12.5px] font-semibold transition-colors duration-200 ${
                   hasImage === option.id
-                    ? "bg-[#16342c] text-white"
-                    : "bg-white/70 text-[#3d5f51] ring-1 ring-[#c9dbd1] hover:bg-white"
+                    ? "bg-primary text-primary-foreground"
+                    : "bg-card text-foreground ring-1 ring-border hover:bg-accent"
                 }`}
               >
                 {option.label}
